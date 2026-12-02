@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full bg-slate-900 text-slate-100">
+<html lang="id" class="h-full bg-slate-50 text-slate-900">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Turnamen Tenis Meja Tamser 88</title>
+  <title>Manajer Turnamen Tenis Meja ITTF - Retro Arcade Edition</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -24,79 +24,200 @@
     }
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-    body { font-family: 'Inter', sans-serif; }
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    body { 
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: #fdf6e3;
+      background-image: radial-gradient(#d6cbb5 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+    }
+    .font-retro {
+      font-family: 'Press Start 2P', monospace;
+    }
+    .retro-box {
+      border: 2px solid #18181b;
+      box-shadow: 4px 4px 0px #18181b;
+    }
+    .retro-box-sm {
+      border: 2px solid #18181b;
+      box-shadow: 2px 2px 0px #18181b;
+    }
+    .retro-btn {
+      border: 2px solid #18181b;
+      box-shadow: 3px 3px 0px #18181b;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .retro-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #18181b;
+    }
+
+    /* Retro Ping Pong Rally Animation (Bet & Bola) */
+    .retro-rally-stage {
+      position: relative;
+      width: 176px;
+      height: 54px;
+      background-color: #0f766e;
+      border: 2px solid #18181b;
+      box-shadow: 2px 2px 0px #18181b;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .retro-rally-net {
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      transform: translateX(-50%);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        #fffbeb 0px,
+        #fffbeb 5px,
+        transparent 5px,
+        transparent 9px
+      );
+      opacity: 0.85;
+    }
+    .retro-paddle {
+      position: absolute;
+      width: 9px;
+      height: 24px;
+      border: 2px solid #18181b;
+      border-radius: 4px;
+      top: 15px;
+    }
+    .retro-paddle-left {
+      left: 8px;
+      background-color: #f97316;
+      animation: paddleLeftSwing 2.2s ease-in-out infinite;
+    }
+    .retro-paddle-right {
+      right: 8px;
+      background-color: #3b82f6;
+      animation: paddleRightSwing 2.2s ease-in-out infinite;
+    }
+    .retro-pingpong-ball {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background-color: #ffffff;
+      border: 2px solid #18181b;
+      border-radius: 9999px;
+      top: 22px;
+      left: 18px;
+      animation: ballRallyMove 2.2s linear infinite;
+    }
+    @keyframes paddleLeftSwing {
+      0%, 100% { transform: translateY(-7px) rotate(-8deg); }
+      25% { transform: translateY(7px) rotate(6deg); }
+      50% { transform: translateY(-4px) rotate(-4deg); }
+      75% { transform: translateY(5px) rotate(5deg); }
+    }
+    @keyframes paddleRightSwing {
+      0%, 100% { transform: translateY(6px) rotate(6deg); }
+      25% { transform: translateY(-6px) rotate(-6deg); }
+      50% { transform: translateY(7px) rotate(8deg); }
+      75% { transform: translateY(-5px) rotate(-5deg); }
+    }
+    @keyframes ballRallyMove {
+      0% { transform: translate(0px, -7px); }
+      25% { transform: translate(67px, 7px); }
+      50% { transform: translate(133px, -4px); }
+      75% { transform: translate(67px, 8px); }
+      100% { transform: translate(0px, -7px); }
+    }
+
     /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #059669; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f4ebd0; border-left: 2px solid #18181b; }
+    ::-webkit-scrollbar-thumb { background: #ea580c; border: 2px solid #18181b; }
+    ::-webkit-scrollbar-thumb:hover { background: #c2410c; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between bg-slate-950 text-slate-100 antialiased">
+<body class="min-h-screen flex flex-col justify-between text-zinc-900 antialiased relative overflow-x-hidden">
 
   <!-- HEADER / NAVBAR -->
-  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+  <header class="sticky top-0 z-40 bg-[#f4ebd0] border-b-2 border-zinc-900 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-orange-500 flex items-center justify-center shadow-lg shadow-emerald-900/30">
-          <i data-lucide="trophy" class="w-6 h-6 text-white"></i>
+        <div class="w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center retro-box-sm">
+          <!-- Custom Retro Ping Pong Paddle & Ball Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true">
+            <path d="M13.5 14.5L18.5 19.5" stroke="#18181b" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M13.5 14.5L18.5 19.5" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round"/>
+            <ellipse cx="9.5" cy="10.5" rx="6.2" ry="5.2" transform="rotate(-45 9.5 10.5)" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+            <circle cx="18.5" cy="6.5" r="2.6" fill="#fffbeb" stroke="#18181b" stroke-width="1.8"/>
+          </svg>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-bold bg-gradient-to-r from-emerald-400 via-teal-200 to-orange-400 bg-clip-text text-transparent">
-            TURMIN TAMAN SERUA 88
-          </h1>
-          <p class="text-xs text-slate-400 hidden sm:block">(First to 3 Wins)</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xs sm:text-sm font-retro text-zinc-900 tracking-tight">
+              88 TTC TAM-SER
+            </h1>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-300 text-zinc-900 border-2 border-zinc-900">
+              🕹️ ARCADE MODE
+            </span>
+          </div>
+          <p class="text-xs text-zinc-700 font-medium hidden sm:block">Classic Table Tennis Round-Robin Championship</p>
         </div>
       </div>
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <button id="googleSheetConfigBtn" onclick="openSheetsModal()" class="flex items-center gap-2 text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-lg border border-slate-700 transition">
-          <i data-lucide="sheet" class="w-4 h-4 text-emerald-400"></i>
-          <span class="hidden md:inline">Integrasi</span> Google Sheets
-          <span id="sheetStatusBadge" class="w-2 h-2 rounded-full bg-slate-500 inline-block"></span>
-        </button>
+        <!-- Retro Ping Pong Rally Animation (Bet & Bola) -->
+        <div class="retro-rally-stage flex items-center" aria-label="Animasi bet dan bola pingpong">
+          <div class="retro-rally-net"></div>
+          <div class="retro-paddle retro-paddle-left"></div>
+          <div class="retro-paddle retro-paddle-right"></div>
+          <div class="retro-pingpong-ball"></div>
+        </div>
 
-        <button disabled class="flex items-center gap-1.5 text-xs sm:text-sm bg-red-950/40 text-red-500/60 px-3 py-2 rounded-lg border border-red-900/30 cursor-not-allowed opacity-60" title="Fitur reset turnamen dinonaktifkan">
-          <i data-lucide="lock" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Reset Turnamen</span>
+        <button onclick="resetTournamentPrompt()" class="retro-btn flex items-center gap-1.5 text-xs sm:text-sm bg-rose-400 hover:bg-rose-500 text-zinc-900 font-bold px-3 py-1.5 rounded-lg" title="Reset seluruh data turnamen">
+          <i data-lucide="rotate-ccw" class="w-4 h-4 text-zinc-900"></i>
+          <span class="hidden sm:inline">Reset</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-grow flex flex-col gap-6">
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-grow flex flex-col gap-6 relative z-10">
 
     <!-- Tournament Settings Banner -->
-    <div class="bg-slate-900/80 rounded-2xl p-4 sm:p-5 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="bg-[#fffbeb] rounded-xl p-4 sm:p-5 retro-box flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3 w-full sm:w-auto">
-        <div class="p-3 bg-emerald-950/80 text-emerald-400 border border-emerald-800/40 rounded-xl">
-          <i data-lucide="settings-2" class="w-5 h-5"></i>
+        <div class="p-3 bg-orange-400 text-zinc-900 rounded-lg retro-box-sm">
+          <i data-lucide="trophy" class="w-5 h-5"></i>
         </div>
         <div>
-          <h2 class="text-sm font-semibold text-slate-200">Aturan Poin Pertandingan Terbaru</h2>
-          <p class="text-xs text-slate-400">Main hingga 1 pemain menang 3 set. Win 3-0 (Menang 3 Poin, Kalah 0 Poin), Win 3-1 (Menang 3 Poin, Kalah 0 Poin), Win 3-2 (Menang 2 Poin, Kalah 1 Poin).</p>
+          <h2 class="text-xs font-retro text-zinc-900 flex items-center gap-1.5">
+            RULES & SCORING SYSTEM
+          </h2>
+          <p class="text-xs text-zinc-800 mt-1.5 leading-relaxed font-medium">
+            <strong class="text-orange-700">Grup A & B (Best of 5 - 3 Kemenangan):</strong> Win 3-0 (3 Poin), Win 3-1 (2 Poin, Kalah 0), Win 3-2 (2 Poin, Kalah 1).<br>
+            <strong class="text-blue-700">Grup C (Best of 3 - 2 Kemenangan):</strong> Win 2-0 (2 Poin, Kalah 0), Win 2-1 (1 Poin, Kalah 0).
+          </p>
         </div>
       </div>
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="flex border-b border-slate-800 space-x-2 sm:space-x-4 overflow-x-auto pb-1 scrollbar-none">
-      <button onclick="switchTab('players')" id="tabBtn-players" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-t-lg font-medium text-sm transition border-b-2 border-emerald-500 text-emerald-400 bg-slate-900/50">
+    <div class="flex border-b-2 border-zinc-900 space-x-2 sm:space-x-3 overflow-x-auto pb-2 scrollbar-none">
+      <button onclick="switchTab('players')" id="tabBtn-players" class="tab-btn retro-btn flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs sm:text-sm bg-orange-400 text-zinc-900">
         <i data-lucide="users" class="w-4 h-4"></i>
         <span>Pemain & Grup</span>
-        <span id="playerCountBadge" class="ml-1 px-1.5 py-0.5 text-xs bg-emerald-950 text-emerald-300 rounded-full border border-emerald-800">0</span>
+        <span id="playerCountBadge" class="ml-1 px-2 py-0.5 text-xs bg-white text-zinc-900 font-bold rounded border border-zinc-900">0</span>
       </button>
 
-      <button onclick="switchTab('matches')" id="tabBtn-matches" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-t-lg font-medium text-sm transition border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/30">
+      <button onclick="switchTab('matches')" id="tabBtn-matches" class="tab-btn retro-btn flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs sm:text-sm bg-[#f4ebd0] text-zinc-700 hover:bg-amber-200">
         <i data-lucide="calendar" class="w-4 h-4"></i>
         <span>Jadwal & Skor</span>
-        <span id="matchProgressBadge" class="ml-1 px-1.5 py-0.5 text-xs bg-slate-800 text-slate-300 rounded-full">0/0</span>
+        <span id="matchProgressBadge" class="ml-1 px-2 py-0.5 text-xs bg-amber-300 text-zinc-900 font-bold rounded border border-zinc-900">0/0</span>
       </button>
 
-      <button onclick="switchTab('standings')" id="tabBtn-standings" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-t-lg font-medium text-sm transition border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/30">
-        <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+      <button onclick="switchTab('standings')" id="tabBtn-standings" class="tab-btn retro-btn flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs sm:text-sm bg-[#f4ebd0] text-zinc-700 hover:bg-amber-200">
+        <i data-lucide="award" class="w-4 h-4"></i>
         <span>Klasemen Grup A, B, C</span>
       </button>
     </div>
@@ -106,57 +227,55 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         <!-- Add Player Form -->
-        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-md">
-          <h3 class="text-base font-semibold text-slate-100 mb-4 flex items-center gap-2">
-            <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i>
-            Tambah Pemain Baru
-          </h3>
+        <div class="bg-[#fffbeb] rounded-xl p-5 retro-box">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-zinc-900 flex items-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4 text-orange-600"></i>
+              Tambah Pemain Baru
+            </h3>
+            <button type="button" id="lockPlayersBtn" onclick="togglePlayersLock()" class="retro-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-300 hover:bg-amber-400 text-zinc-900 flex items-center gap-1.5" title="Kunci / buka kunci penambahan pemain">
+              <i id="lockPlayersIcon" data-lucide="unlock" class="w-3.5 h-3.5"></i>
+              <span id="lockPlayersLabel">Lock</span>
+            </button>
+          </div>
           <form id="addPlayerForm" onsubmit="handleAddPlayer(event)" class="space-y-4">
             <div>
-              <label class="block text-xs font-medium text-slate-400 mb-1">Nama Pemain / Atlet *</label>
-              <input type="text" id="playerNameInput" disabled required placeholder="Form dikunci" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-500 placeholder-slate-600 cursor-not-allowed opacity-60">
+              <label class="block text-xs font-bold text-zinc-800 mb-1">Nama Pemain / Atlet *</label>
+              <input type="text" id="playerNameInput" required placeholder="Contoh: Budi Santoso" class="w-full bg-white border-2 border-zinc-900 rounded-lg px-3.5 py-2 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:bg-amber-50 disabled:bg-zinc-200 disabled:text-zinc-500 disabled:cursor-not-allowed">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-400 mb-1">Pilih Grup Klasemen *</label>
-              <select id="playerGroupInput" disabled class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-500 cursor-not-allowed opacity-60">
-                <option value="A">Grup A</option>
-                <option value="B">Grup B</option>
-                <option value="C">Grup C</option>
+              <label class="block text-xs font-bold text-zinc-800 mb-1">Pilih Grup Klasemen *</label>
+              <select id="playerGroupInput" class="w-full bg-white border-2 border-zinc-900 rounded-lg px-3.5 py-2 text-sm text-zinc-900 font-medium focus:outline-none focus:bg-amber-50 disabled:bg-zinc-200 disabled:text-zinc-500 disabled:cursor-not-allowed">
+                <option value="A">Grup A (Best of 5)</option>
+                <option value="B">Grup B (Best of 5)</option>
+                <option value="C">Grup C (Best of 3)</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-400 mb-1">Klub / Asal (Opsional)</label>
-              <input type="text" id="playerClubInput" disabled placeholder="Form dikunci" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-500 placeholder-slate-600 cursor-not-allowed opacity-60">
+              <label class="block text-xs font-bold text-zinc-800 mb-1">Klub / Asal (Opsional)</label>
+              <input type="text" id="playerClubInput" placeholder="Contoh: PTM Jaya" class="w-full bg-white border-2 border-zinc-900 rounded-lg px-3.5 py-2 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:bg-amber-50 disabled:bg-zinc-200 disabled:text-zinc-500 disabled:cursor-not-allowed">
             </div>
-            <button type="submit" disabled class="w-full bg-slate-800 text-slate-500 font-medium text-sm py-2.5 rounded-xl cursor-not-allowed opacity-60 flex items-center justify-center gap-2 border border-slate-700/50" title="Fitur tambah pemain dinonaktifkan">
-              <i data-lucide="lock" class="w-4 h-4"></i>
+            <button type="submit" id="addPlayerSubmitBtn" class="retro-btn w-full bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm py-2.5 rounded-lg flex items-center justify-center gap-2 disabled:bg-zinc-400 disabled:text-zinc-700 disabled:cursor-not-allowed">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
               Tambahkan ke Turnamen
             </button>
           </form>
-
-          <div class="mt-6 pt-4 border-t border-slate-800/80">
-            <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-              <span>Generate Otomatis</span>
-              <button disabled class="text-slate-600 cursor-not-allowed font-medium">Isi Sample Data (Grup A, B, C)</button>
-            </div>
-            <p class="text-[11px] text-slate-500">Fitur pengisian otomatis telah dikunci.</p>
-          </div>
         </div>
 
         <!-- Players List -->
-        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-md flex flex-col justify-between">
+        <div class="lg:col-span-2 bg-[#fffbeb] rounded-xl p-5 retro-box flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-base font-semibold text-slate-100 flex items-center gap-2">
-                <i data-lucide="users" class="w-4 h-4 text-orange-400"></i>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-zinc-900 flex items-center gap-2">
+                <i data-lucide="users" class="w-4 h-4 text-blue-700"></i>
                 Daftar Peserta Per Grup
               </h3>
               <!-- Group Filter Pills for Player List -->
-              <div class="flex gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-                <button onclick="filterPlayerGroupView('ALL')" id="pGroupTab-ALL" class="px-2.5 py-1 text-xs rounded-lg font-medium bg-emerald-600 text-white">Semua</button>
-                <button onclick="filterPlayerGroupView('A')" id="pGroupTab-A" class="px-2.5 py-1 text-xs rounded-lg font-medium text-slate-400 hover:text-white">Grup A</button>
-                <button onclick="filterPlayerGroupView('B')" id="pGroupTab-B" class="px-2.5 py-1 text-xs rounded-lg font-medium text-slate-400 hover:text-white">Grup B</button>
-                <button onclick="filterPlayerGroupView('C')" id="pGroupTab-C" class="px-2.5 py-1 text-xs rounded-lg font-medium text-slate-400 hover:text-white">Grup C</button>
+              <div class="flex gap-1.5 bg-[#f4ebd0] p-1 rounded-lg border-2 border-zinc-900">
+                <button onclick="filterPlayerGroupView('ALL')" id="pGroupTab-ALL" class="px-2.5 py-1 text-xs rounded font-bold bg-orange-500 text-white border border-zinc-900">Semua</button>
+                <button onclick="filterPlayerGroupView('A')" id="pGroupTab-A" class="px-2.5 py-1 text-xs rounded font-bold text-zinc-700 hover:text-zinc-900">Grup A</button>
+                <button onclick="filterPlayerGroupView('B')" id="pGroupTab-B" class="px-2.5 py-1 text-xs rounded font-bold text-zinc-700 hover:text-zinc-900">Grup B</button>
+                <button onclick="filterPlayerGroupView('C')" id="pGroupTab-C" class="px-2.5 py-1 text-xs rounded font-bold text-zinc-700 hover:text-zinc-900">Grup C</button>
               </div>
             </div>
 
@@ -165,9 +284,9 @@
             </div>
           </div>
 
-          <div id="generateScheduleNotice" class="mt-4 p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
-            <span class="text-xs text-slate-400">Selesai mengatur pemain & grup? Lihat jadwal pertandingannya.</span>
-            <button onclick="switchTab('matches')" class="bg-orange-600 hover:bg-orange-500 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <div id="generateScheduleNotice" class="mt-4 p-3 bg-amber-200 rounded-lg border-2 border-zinc-900 flex items-center justify-between">
+            <span class="text-xs text-zinc-900 font-bold">Selesai mengatur pemain & grup? Lihat jadwal pertandingannya.</span>
+            <button onclick="switchTab('matches')" class="retro-btn bg-teal-400 hover:bg-teal-500 text-zinc-900 px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
               <span>Lihat Jadwal Match</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
@@ -180,11 +299,11 @@
     <!-- TAB: MATCHES -->
     <div id="tabContent-matches" class="tab-content space-y-6 hidden">
       <!-- Filter & Controls -->
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-900 p-4 rounded-2xl border border-slate-800">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#fffbeb] p-4 rounded-xl retro-box">
         <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
           <div class="flex items-center gap-2">
-            <label class="text-xs text-slate-400 font-medium">Grup:</label>
-            <select id="matchGroupFilterSelect" onchange="renderMatches()" class="bg-slate-950 border border-slate-800 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500">
+            <label class="text-xs text-zinc-800 font-bold">Grup:</label>
+            <select id="matchGroupFilterSelect" onchange="renderMatches()" class="bg-white border-2 border-zinc-900 text-zinc-900 text-xs font-bold rounded-lg px-3 py-2 focus:outline-none">
               <option value="ALL">Semua Grup (A, B, C)</option>
               <option value="A">Grup A</option>
               <option value="B">Grup B</option>
@@ -193,16 +312,16 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <label class="text-xs text-slate-400 font-medium">Filter Ronde:</label>
-            <select id="roundFilterSelect" onchange="renderMatches()" class="bg-slate-950 border border-slate-800 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500">
+            <label class="text-xs text-zinc-800 font-bold">Filter Ronde:</label>
+            <select id="roundFilterSelect" onchange="renderMatches()" class="bg-white border-2 border-zinc-900 text-zinc-900 text-xs font-bold rounded-lg px-3 py-2 focus:outline-none">
               <option value="ALL">Semua Ronde</option>
             </select>
           </div>
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-          <button id="shuffleScheduleBtn" disabled class="text-xs bg-slate-800 text-slate-500 border border-slate-700/50 px-3 py-2 rounded-xl cursor-not-allowed opacity-60 flex items-center gap-1.5" title="Fitur acak jadwal dinonaktifkan">
-            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <button id="shuffleScheduleBtn" onclick="generateSchedule(true)" class="retro-btn text-xs bg-amber-300 hover:bg-amber-400 text-zinc-900 font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5" title="Acak ulang urutan pertandingan">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-zinc-900"></i>
             Acak / Reset Jadwal
           </button>
         </div>
@@ -217,14 +336,13 @@
     <!-- TAB: STANDINGS -->
     <div id="tabContent-standings" class="tab-content space-y-6 hidden">
       <!-- Rules Info Banner -->
-      <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 text-xs text-slate-300 space-y-2">
-        <div class="font-semibold text-emerald-400 flex items-center gap-1.5 text-sm">
+      <div class="bg-[#fffbeb] rounded-xl p-4 retro-box text-xs text-zinc-800 space-y-2">
+        <div class="font-bold text-orange-700 flex items-center gap-1.5 text-sm uppercase">
           <i data-lucide="info" class="w-4 h-4"></i> Aturan Perhitungan Poin Klasemen
         </div>
-        <ul class="grid grid-cols-1 md:grid-cols-3 gap-2 text-slate-400">
-          <li class="flex items-start gap-1"><span class="text-orange-400 font-bold">•</span> <strong>Win 3-0:</strong> Menang mendapat +3 poin, Kalah 0 poin.</li>
-          <li class="flex items-start gap-1"><span class="text-orange-400 font-bold">•</span> <strong>Win 3-1:</strong> Menang mendapat +3 poin, Kalah 0 poin.</li>
-          <li class="flex items-start gap-1"><span class="text-orange-400 font-bold">•</span> <strong>Win 3-2:</strong> Menang mendapat +2 poin, Kalah +1 poin.</li>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-zinc-800 font-medium">
+          <li class="flex items-start gap-1"><span class="text-orange-600 font-bold">■</span> <strong>Grup A & B (3 Kemenangan):</strong> Win 3-0 (+3 Poin, Kalah 0), Win 3-1 (+2 Poin, Kalah 0), Win 3-2 (+2 Poin, Kalah +1).</li>
+          <li class="flex items-start gap-1"><span class="text-blue-600 font-bold">■</span> <strong>Grup C (2 Kemenangan):</strong> Win 2-0 (+2 Poin, Kalah 0), Win 2-1 (+1 Poin, Kalah 0).</li>
         </ul>
       </div>
 
@@ -237,36 +355,36 @@
   </main>
 
   <!-- MODAL: Edit Match Score -->
-  <div id="scoreModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl transform transition-all">
-      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950">
-        <h3 class="font-semibold text-slate-100 flex items-center gap-2">
-          <i data-lucide="edit-3" class="w-4 h-4 text-emerald-400"></i>
-          Input Skor Match (<span id="modalMatchGroupLabel" class="text-orange-400">Grup A</span>)
+  <div id="scoreModal" class="fixed inset-0 z-50 bg-zinc-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-[#fffbeb] retro-box rounded-xl w-full max-w-lg overflow-hidden transform transition-all">
+      <div class="p-4 border-b-2 border-zinc-900 flex items-center justify-between bg-[#f4ebd0]">
+        <h3 class="font-bold text-zinc-900 flex items-center gap-2 uppercase text-sm">
+          <i data-lucide="edit-3" class="w-4 h-4 text-orange-600"></i>
+          Input Skor Match (<span id="modalMatchGroupLabel" class="text-blue-700">Grup A</span>)
         </h3>
-        <button onclick="closeScoreModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+        <button onclick="closeScoreModal()" class="text-zinc-700 hover:text-zinc-900 p-1 rounded border border-transparent hover:border-zinc-900">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="p-5 space-y-5">
         <!-- Match Heading -->
-        <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800 text-center">
+        <div class="flex items-center justify-between bg-white p-3 rounded-lg border-2 border-zinc-900 text-center">
           <div class="w-2/5">
-            <span id="modalPlayer1Name" class="block font-bold text-slate-200 text-sm truncate">Pemain 1</span>
-            <span id="modalPlayer1Club" class="block text-[11px] text-slate-500 truncate">-</span>
+            <span id="modalPlayer1Name" class="block font-bold text-zinc-900 text-sm truncate">Pemain 1</span>
+            <span id="modalPlayer1Club" class="block text-[11px] text-zinc-600 truncate">-</span>
           </div>
-          <div class="w-1/5 text-xs font-bold text-orange-400">VS</div>
+          <div class="w-1/5 font-retro text-xs text-orange-600">VS</div>
           <div class="w-2/5">
-            <span id="modalPlayer2Name" class="block font-bold text-slate-200 text-sm truncate">Pemain 2</span>
-            <span id="modalPlayer2Club" class="block text-[11px] text-slate-500 truncate">-</span>
+            <span id="modalPlayer2Name" class="block font-bold text-zinc-900 text-sm truncate">Pemain 2</span>
+            <span id="modalPlayer2Club" class="block text-[11px] text-zinc-600 truncate">-</span>
           </div>
         </div>
 
         <!-- Dynamic Sets Score Input -->
         <div class="space-y-3">
-          <div class="flex items-center justify-between text-xs text-slate-400 font-semibold px-1">
-            <span>SET / GAME (Maks. 5 Set)</span>
+          <div class="flex items-center justify-between text-xs text-zinc-800 font-bold px-1">
+            <span id="modalMaxSetsLabel">SET / GAME (Maks. 5 Set)</span>
             <span>SKOR POIN SET</span>
           </div>
           <div id="modalSetInputsContainer" class="space-y-2 max-h-48 overflow-y-auto pr-1">
@@ -275,104 +393,25 @@
         </div>
 
         <!-- Error/Validation Alert -->
-        <div id="scoreValidationAlert" class="hidden p-3 bg-red-950/60 border border-red-800/80 rounded-xl text-xs text-red-300 flex items-start gap-2">
-          <i data-lucide="alert-circle" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
+        <div id="scoreValidationAlert" class="hidden p-3 bg-rose-200 border-2 border-zinc-900 rounded-lg text-xs text-zinc-900 font-bold flex items-start gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-rose-700 shrink-0 mt-0.5"></i>
           <span id="scoreValidationErrorText">Validasi skor gagal.</span>
         </div>
       </div>
 
-      <div class="p-4 border-t border-slate-800 bg-slate-950/50 flex items-center justify-end gap-3">
-        <button onclick="closeScoreModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800 transition">Batal</button>
-        <button onclick="saveMatchScore()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5">
+      <div class="p-4 border-t-2 border-zinc-900 bg-[#f4ebd0] flex items-center justify-end gap-3">
+        <button onclick="closeScoreModal()" class="retro-btn px-4 py-2 rounded-lg text-xs font-bold bg-white text-zinc-800 hover:bg-zinc-100">Batal</button>
+        <button onclick="saveMatchScore()" class="retro-btn px-5 py-2 rounded-lg text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white flex items-center gap-1.5">
           <i data-lucide="check" class="w-4 h-4"></i> Simpan Hasil
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: Google Sheets Integration Config -->
-  <div id="sheetsModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl">
-      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950">
-        <h3 class="font-semibold text-slate-100 flex items-center gap-2">
-          <i data-lucide="sheet" class="w-5 h-5 text-emerald-400"></i>
-          Pengaturan Google Sheets & Apps Script
-        </h3>
-        <button onclick="closeSheetsModal()" class="text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto text-xs text-slate-300">
-        <p class="leading-relaxed">
-          Gunakan Google Sheets sebagai basis data cloud gratis! Cukup buat Google Script Web App dengan kode bawaan berikut:
-        </p>
-
-        <!-- Instructions -->
-        <div class="space-y-2 bg-slate-950 p-3 rounded-xl border border-slate-800">
-          <p class="font-semibold text-emerald-400">Langkah Penyambungan:</p>
-          <ol class="list-decimal list-inside space-y-1 text-slate-400 text-[11px]">
-            <li>Buka <a href="https://sheets.new" target="_blank" class="text-emerald-400 underline">Google Sheets Baru</a>.</li>
-            <li>Klik menu <strong>Extensions / Ekstensi</strong> &rarr; <strong>Apps Script</strong>.</li>
-            <li>Hapus kode bawaan, paste kode Apps Script dibawah ini, lalu Simpan.</li>
-            <li>Klik <strong>Deploy / Terapkan</strong> &rarr; <strong>New Deployment</strong>.</li>
-            <li>Pilih Jenis: <strong>Web App</strong>, Akses (Who has access): <strong>Anyone (Siapa Saja)</strong>.</li>
-            <li>Salin <strong>Web App URL</strong> dan tempel di kolom input di bawah.</li>
-          </ol>
-        </div>
-
-        <!-- Google Apps Script Code Copy Block -->
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-semibold text-slate-200">Kode Google Apps Script (Code.gs):</span>
-            <button onclick="copyAppsScriptCode()" class="text-emerald-400 hover:underline flex items-center gap-1 text-[11px]">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Kode
-            </button>
-          </div>
-          <pre id="scriptCodeBlock" class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-[10px] text-emerald-300 font-mono overflow-x-auto select-all max-h-36">
-function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = sheet.getRange(1, 1, 1, 1).getValue();
-  return ContentService.createTextOutput(data || "{}").setMimeType(ContentService.MimeType.JSON);
-}
-
-function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var jsonString = e.postData.contents;
-  sheet.getRange(1, 1, 1, 1).setValue(jsonString);
-  return ContentService.createTextOutput(JSON.stringify({status: "SUCCESS"}))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-          </pre>
-        </div>
-
-        <!-- Input Field URL -->
-        <div class="space-y-1.5 pt-2">
-          <label class="block font-semibold text-slate-200">Web App Webhook URL:</label>
-          <input type="url" id="sheetWebUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-emerald-500">
-        </div>
-
-        <div id="sheetSyncStatusMsg" class="hidden p-2.5 rounded-xl border text-[11px]"></div>
-      </div>
-
-      <div class="p-4 border-t border-slate-800 bg-slate-950/50 flex items-center justify-between">
-        <button onclick="testAndSyncSheet('PULL')" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs rounded-xl flex items-center gap-1.5">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i> Muat Data Sheets
-        </button>
-        <div class="flex items-center gap-2">
-          <button onclick="closeSheetsModal()" class="px-3 py-2 text-xs text-slate-400 hover:bg-slate-800 rounded-xl">Batal</button>
-          <button onclick="saveSheetConfig()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5">
-            <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan & Synchronize
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Notification Toast -->
-  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 bg-slate-800 border border-slate-700 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
-    <i id="toastIcon" data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
-    <span id="toastMessage" class="text-xs font-medium">Pesan notifikasi.</span>
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 bg-[#fffbeb] retro-box text-zinc-900 px-4 py-3 rounded-lg flex items-center gap-3 transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
+    <i id="toastIcon" data-lucide="check-circle" class="w-5 h-5 text-teal-600"></i>
+    <span id="toastMessage" class="text-xs font-bold">Pesan notifikasi.</span>
   </div>
 
   <script>
@@ -389,6 +428,7 @@ function doPost(e) {
       matchFormat: 5, // Up to 5 sets max to reach 3 wins
       players: [], // { id, name, club, group: 'A'|'B'|'C' }
       matches: [], // { id, group, round, player1Id, player2Id, sets: [{p1, p2}], winnerId, isCompleted }
+      playersLocked: false,
       sheetUrl: HARDCODED_SHEET_URL
     };
 
@@ -423,11 +463,11 @@ function doPost(e) {
 
       lucide.createIcons();
       updatePlayerCountUI();
+      updatePlayersLockUI();
       renderPlayers();
       renderRoundFilterOptions();
       renderMatches();
       renderStandings();
-      updateSheetBadge();
       setupRealtimeAutoSync();
 
       // Langsung tarik data terbaru dari Sheet jika URL valid
@@ -461,13 +501,14 @@ function doPost(e) {
         if (data && data.players && JSON.stringify(data) !== JSON.stringify(tournamentState)) {
           tournamentState = data;
           if (!tournamentState.sheetUrl) tournamentState.sheetUrl = HARDCODED_SHEET_URL;
+          if (typeof tournamentState.playersLocked !== 'boolean') tournamentState.playersLocked = false;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(tournamentState));
           renderPlayers();
+          updatePlayersLockUI();
           renderRoundFilterOptions();
           renderMatches();
           renderStandings();
           updatePlayerCountUI();
-          updateSheetBadge();
         }
       } catch (e) {
         console.warn('Auto-sync poll error:', e);
@@ -481,6 +522,9 @@ function doPost(e) {
       if (saved) {
         try {
           tournamentState = JSON.parse(saved);
+          if (typeof tournamentState.playersLocked !== 'boolean') {
+            tournamentState.playersLocked = false;
+          }
           tournamentState.players.forEach(p => {
             if (!p.group) p.group = 'A';
           });
@@ -498,10 +542,10 @@ function doPost(e) {
       msgEl.innerText = message;
       if (type === 'error') {
         iconEl.setAttribute('data-lucide', 'alert-circle');
-        iconEl.className = 'w-5 h-5 text-red-400';
+        iconEl.className = 'w-5 h-5 text-rose-600';
       } else {
         iconEl.setAttribute('data-lucide', 'check-circle');
-        iconEl.className = 'w-5 h-5 text-emerald-400';
+        iconEl.className = 'w-5 h-5 text-teal-600';
       }
       lucide.createIcons();
 
@@ -515,8 +559,8 @@ function doPost(e) {
     function switchTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('border-emerald-500', 'text-emerald-400', 'bg-slate-900/50');
-        btn.classList.add('border-transparent', 'text-slate-400');
+        btn.classList.remove('bg-orange-400', 'text-zinc-900');
+        btn.classList.add('bg-[#f4ebd0]', 'text-zinc-700');
       });
 
       const activeContent = document.getElementById(`tabContent-${tabId}`);
@@ -524,8 +568,8 @@ function doPost(e) {
 
       const activeBtn = document.getElementById(`tabBtn-${tabId}`);
       if (activeBtn) {
-        activeBtn.classList.remove('border-transparent', 'text-slate-400');
-        activeBtn.classList.add('border-emerald-500', 'text-emerald-400', 'bg-slate-900/50');
+        activeBtn.classList.remove('bg-[#f4ebd0]', 'text-zinc-700');
+        activeBtn.classList.add('bg-orange-400', 'text-zinc-900');
       }
 
       if (tabId === 'standings') {
@@ -536,8 +580,53 @@ function doPost(e) {
     /* ==========================================================================
        PLAYER & GROUP MANAGEMENT
        ========================================================================== */
+    function togglePlayersLock() {
+      tournamentState.playersLocked = !tournamentState.playersLocked;
+      saveState();
+      updatePlayersLockUI();
+      showToast(
+        tournamentState.playersLocked
+          ? 'Penambahan pemain dikunci (Locked).'
+          : 'Penambahan pemain dibuka kembali (Unlocked).'
+      );
+    }
+
+    function updatePlayersLockUI() {
+      const isLocked = Boolean(tournamentState.playersLocked);
+      const btn = document.getElementById('lockPlayersBtn');
+      const label = document.getElementById('lockPlayersLabel');
+      const icon = document.getElementById('lockPlayersIcon');
+      const nameInput = document.getElementById('playerNameInput');
+      const groupInput = document.getElementById('playerGroupInput');
+      const clubInput = document.getElementById('playerClubInput');
+      const submitBtn = document.getElementById('addPlayerSubmitBtn');
+
+      if (nameInput) nameInput.disabled = isLocked;
+      if (groupInput) groupInput.disabled = isLocked;
+      if (clubInput) clubInput.disabled = isLocked;
+      if (submitBtn) submitBtn.disabled = isLocked;
+
+      if (btn && label && icon) {
+        if (isLocked) {
+          btn.className = 'retro-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-400 hover:bg-rose-500 text-zinc-900 flex items-center gap-1.5';
+          label.innerText = 'Locked';
+          icon.setAttribute('data-lucide', 'lock');
+        } else {
+          btn.className = 'retro-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-300 hover:bg-amber-400 text-zinc-900 flex items-center gap-1.5';
+          label.innerText = 'Lock';
+          icon.setAttribute('data-lucide', 'unlock');
+        }
+        lucide.createIcons();
+      }
+    }
+
     function handleAddPlayer(e) {
       e.preventDefault();
+      if (tournamentState.playersLocked) {
+        showToast('Penambahan pemain sedang dikunci. Klik tombol Locked untuk membuka.', 'error');
+        return;
+      }
+
       const nameInput = document.getElementById('playerNameInput');
       const groupInput = document.getElementById('playerGroupInput');
       const clubInput = document.getElementById('playerClubInput');
@@ -574,9 +663,9 @@ function doPost(e) {
         const btn = document.getElementById(`pGroupTab-${g}`);
         if (btn) {
           if (g === group) {
-            btn.className = 'px-2.5 py-1 text-xs rounded-lg font-medium bg-emerald-600 text-white';
+            btn.className = 'px-2.5 py-1 text-xs rounded font-bold bg-orange-500 text-white border border-zinc-900';
           } else {
-            btn.className = 'px-2.5 py-1 text-xs rounded-lg font-medium text-slate-400 hover:text-white';
+            btn.className = 'px-2.5 py-1 text-xs rounded font-bold text-zinc-700 hover:text-zinc-900';
           }
         }
       });
@@ -597,33 +686,6 @@ function doPost(e) {
       }
     }
 
-    function seedDemoPlayers() {
-      const samples = [
-        { name: 'Fikri Ardiansyah', club: 'PTM Garuda', group: 'A' },
-        { name: 'Rian Wijaya', club: 'PTM Sukses', group: 'A' },
-        { name: 'Deni Kurniawan', club: 'PTM Perkasa', group: 'A' },
-        { name: 'Ahmad Subagja', club: 'PTM Bintang', group: 'B' },
-        { name: 'Bambang Tri', club: 'PTM Mandiri', group: 'B' },
-        { name: 'Candra Wijaya', club: 'PTM Juara', group: 'B' },
-        { name: 'Doni Pratama', club: 'PTM Eagle', group: 'C' },
-        { name: 'Eko Prasetyo', club: 'PTM Champion', group: 'C' },
-        { name: 'Fajar Nugraha', club: 'PTM Smash', group: 'C' }
-      ];
-
-      tournamentState.players = samples.map((s, idx) => ({
-        id: 'p_demo_' + idx,
-        name: s.name,
-        club: s.club,
-        group: s.group
-      }));
-
-      generateSchedule(false);
-      saveState();
-      renderPlayers();
-      updatePlayerCountUI();
-      showToast('Sample data pemain Grup A, B, C berhasil dimuat!');
-    }
-
     function renderPlayers() {
       const container = document.getElementById('playersListContainer');
       let playersToDisplay = tournamentState.players;
@@ -634,7 +696,7 @@ function doPost(e) {
 
       if (playersToDisplay.length === 0) {
         container.innerHTML = `
-          <div class="col-span-full py-8 text-center text-slate-500 text-xs border border-dashed border-slate-800 rounded-xl">
+          <div class="col-span-full py-8 text-center text-zinc-600 font-bold text-xs border-2 border-dashed border-zinc-900 bg-white rounded-lg">
             Belum ada pemain di ${selectedPlayerGroupView === 'ALL' ? 'turnamen' : 'Grup ' + selectedPlayerGroupView}. Tambahkan pemain baru di sebelah kiri.
           </div>
         `;
@@ -642,23 +704,23 @@ function doPost(e) {
       }
 
       const groupColors = {
-        'A': 'bg-emerald-950 text-emerald-300 border-emerald-800/80',
-        'B': 'bg-orange-950 text-orange-300 border-orange-800/80',
-        'C': 'bg-blue-950 text-blue-300 border-blue-800/80'
+        'A': 'bg-orange-300 text-zinc-900 border-zinc-900',
+        'B': 'bg-teal-300 text-zinc-900 border-zinc-900',
+        'C': 'bg-amber-300 text-zinc-900 border-zinc-900'
       };
 
       container.innerHTML = playersToDisplay.map((player) => `
-        <div class="bg-slate-950 border border-slate-800 hover:border-slate-700 p-3 rounded-xl flex items-center justify-between transition">
+        <div class="bg-white retro-box-sm p-3 rounded-lg flex items-center justify-between">
           <div class="flex items-center gap-3 overflow-hidden">
-            <span class="px-2 py-1 rounded-md text-[10px] font-bold border ${groupColors[player.group] || 'bg-slate-800 text-slate-300'}">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${groupColors[player.group] || 'bg-zinc-200 text-zinc-900 border-zinc-900'}">
               Grup ${player.group}
             </span>
             <div class="truncate">
-              <span class="block text-xs font-semibold text-slate-200 truncate">${escapeHtml(player.name)}</span>
-              <span class="block text-[10px] text-slate-500 truncate">${escapeHtml(player.club)}</span>
+              <span class="block text-xs font-bold text-zinc-900 truncate">${escapeHtml(player.name)}</span>
+              <span class="block text-[10px] text-zinc-600 font-medium truncate">${escapeHtml(player.club)}</span>
             </div>
           </div>
-          <button onclick="removePlayer('${player.id}')" class="text-slate-500 hover:text-red-400 p-1.5 transition">
+          <button onclick="removePlayer('${player.id}')" class="text-zinc-500 hover:text-rose-600 p-1.5 transition">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         </div>
@@ -786,7 +848,7 @@ function doPost(e) {
 
       if (filteredMatches.length === 0) {
         container.innerHTML = `
-          <div class="col-span-full py-10 text-center text-slate-500 text-xs border border-dashed border-slate-800 rounded-2xl">
+          <div class="col-span-full py-10 text-center text-zinc-600 font-bold text-xs border-2 border-dashed border-zinc-900 bg-[#fffbeb] rounded-xl">
             Belum ada jadwal pertandingan untuk filter terpilih. Pastikan setiap grup terisi minimal 2 pemain.
           </div>
         `;
@@ -794,9 +856,9 @@ function doPost(e) {
       }
 
       const groupPillColor = {
-        'A': 'bg-emerald-950 text-emerald-300 border-emerald-800/60',
-        'B': 'bg-orange-950 text-orange-300 border-orange-800/60',
-        'C': 'bg-blue-950 text-blue-300 border-blue-800/60'
+        'A': 'bg-orange-300 text-zinc-900 border-zinc-900',
+        'B': 'bg-teal-300 text-zinc-900 border-zinc-900',
+        'C': 'bg-amber-300 text-zinc-900 border-zinc-900'
       };
 
       container.innerHTML = filteredMatches.map(match => {
@@ -806,59 +868,59 @@ function doPost(e) {
         const { p1SetsWon, p2SetsWon } = calculateSetsWon(match.sets);
 
         return `
-          <div class="bg-slate-900 rounded-2xl border ${match.isCompleted ? 'border-emerald-800/50 bg-slate-900/60' : 'border-slate-800'} p-4 shadow-md flex flex-col justify-between">
+          <div class="bg-[#fffbeb] rounded-xl retro-box p-4 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between pb-3 border-b border-slate-800/80 mb-3 text-xs">
+              <div class="flex items-center justify-between pb-3 border-b-2 border-zinc-900/15 mb-3 text-xs">
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md font-bold text-[11px] border ${groupPillColor[match.group] || 'bg-slate-800 text-slate-300'}">
+                  <span class="px-2 py-0.5 rounded font-bold text-[11px] border ${groupPillColor[match.group] || 'bg-zinc-200 text-zinc-900 border-zinc-900'}">
                     Grup ${match.group}
                   </span>
-                  <span class="font-semibold text-slate-400">
+                  <span class="font-bold text-zinc-700">
                     Ronde ${match.round}
                   </span>
                 </div>
                 ${match.isCompleted 
-                  ? `<span class="text-emerald-400 font-semibold flex items-center gap-1 text-[11px]"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Selesai</span>` 
-                  : `<span class="text-slate-500 text-[11px]">Belum Main</span>`}
+                  ? `<span class="text-teal-800 font-bold flex items-center gap-1 text-[11px] bg-teal-200 px-2 py-0.5 rounded border border-zinc-900"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Selesai</span>` 
+                  : `<span class="text-zinc-600 text-[11px] font-bold">Belum Main</span>`}
               </div>
 
               <div class="space-y-2">
                 <!-- Player 1 -->
-                <div class="flex items-center justify-between p-2 rounded-xl ${match.winnerId === p1.id ? 'bg-emerald-950/40 border border-emerald-800/30' : 'bg-slate-950'}">
+                <div class="flex items-center justify-between p-2.5 rounded-lg border-2 ${match.winnerId === p1.id ? 'bg-amber-200 border-zinc-900' : 'bg-white border-zinc-900/40'}">
                   <div class="overflow-hidden pr-2">
-                    <span class="block text-xs font-bold text-slate-200 truncate ${match.winnerId === p1.id ? 'text-emerald-300' : ''}">
+                    <span class="block text-xs font-bold text-zinc-900 truncate">
                       ${escapeHtml(p1.name)}
                     </span>
-                    <span class="block text-[10px] text-slate-500 truncate">${escapeHtml(p1.club)}</span>
+                    <span class="block text-[10px] text-zinc-600 font-medium truncate">${escapeHtml(p1.club)}</span>
                   </div>
-                  <span class="text-base font-extrabold px-2.5 py-0.5 rounded-lg ${match.winnerId === p1.id ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300'}">
+                  <span class="text-sm font-retro px-2.5 py-1 rounded border border-zinc-900 ${match.winnerId === p1.id ? 'bg-orange-500 text-white' : 'bg-[#f4ebd0] text-zinc-800'}">
                     ${p1SetsWon}
                   </span>
                 </div>
 
                 <!-- Player 2 -->
-                <div class="flex items-center justify-between p-2 rounded-xl ${match.winnerId === p2.id ? 'bg-emerald-950/40 border border-emerald-800/30' : 'bg-slate-950'}">
+                <div class="flex items-center justify-between p-2.5 rounded-lg border-2 ${match.winnerId === p2.id ? 'bg-amber-200 border-zinc-900' : 'bg-white border-zinc-900/40'}">
                   <div class="overflow-hidden pr-2">
-                    <span class="block text-xs font-bold text-slate-200 truncate ${match.winnerId === p2.id ? 'text-emerald-300' : ''}">
+                    <span class="block text-xs font-bold text-zinc-900 truncate">
                       ${escapeHtml(p2.name)}
                     </span>
-                    <span class="block text-[10px] text-slate-500 truncate">${escapeHtml(p2.club)}</span>
+                    <span class="block text-[10px] text-zinc-600 font-medium truncate">${escapeHtml(p2.club)}</span>
                   </div>
-                  <span class="text-base font-extrabold px-2.5 py-0.5 rounded-lg ${match.winnerId === p2.id ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300'}">
+                  <span class="text-sm font-retro px-2.5 py-1 rounded border border-zinc-900 ${match.winnerId === p2.id ? 'bg-orange-500 text-white' : 'bg-[#f4ebd0] text-zinc-800'}">
                     ${p2SetsWon}
                   </span>
                 </div>
               </div>
 
               ${match.sets && match.sets.length > 0 ? `
-                <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-slate-400 bg-slate-950 p-2 rounded-xl border border-slate-800/60 justify-center">
-                  ${match.sets.map((s, i) => `<span class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">Set ${i+1}: <strong>${s.p1}-${s.p2}</strong></span>`).join('')}
+                <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-zinc-800 bg-[#f4ebd0] p-2 rounded-lg border border-zinc-900 justify-center">
+                  ${match.sets.map((s, i) => `<span class="px-1.5 py-0.5 bg-white border border-zinc-900 rounded text-zinc-900 font-medium">Set ${i+1}: <strong>${s.p1}-${s.p2}</strong></span>`).join('')}
                 </div>
               ` : ''}
             </div>
 
-            <button onclick="openScoreModal('${match.id}')" class="mt-4 w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition border border-slate-700 flex items-center justify-center gap-1.5">
-              <i data-lucide="edit-3" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <button onclick="openScoreModal('${match.id}')" class="retro-btn mt-4 w-full py-2 bg-white hover:bg-amber-200 text-zinc-900 text-xs font-bold rounded-lg flex items-center justify-center gap-1.5">
+              <i data-lucide="edit-3" class="w-3.5 h-3.5 text-orange-600"></i>
               ${match.isCompleted ? 'Edit Skor' : 'Input Skor'}
             </button>
           </div>
@@ -892,7 +954,11 @@ function doPost(e) {
       const p1 = tournamentState.players.find(p => p.id === match.player1Id) || { name: 'Pemain 1', club: '-' };
       const p2 = tournamentState.players.find(p => p.id === match.player2Id) || { name: 'Pemain 2', club: '-' };
 
-      document.getElementById('modalMatchGroupLabel').innerText = `Grup ${match.group}`;
+      const isGroupC = match.group === 'C';
+      const maxSets = isGroupC ? 3 : 5;
+
+      document.getElementById('modalMatchGroupLabel').innerText = `Grup ${match.group} (${isGroupC ? 'Best of 3' : 'Best of 5'})`;
+      document.getElementById('modalMaxSetsLabel').innerText = `SET / GAME (Maks. ${maxSets} Set)`;
       document.getElementById('modalPlayer1Name').innerText = p1.name;
       document.getElementById('modalPlayer1Club').innerText = p1.club;
       document.getElementById('modalPlayer2Name').innerText = p2.name;
@@ -900,18 +966,18 @@ function doPost(e) {
 
       document.getElementById('scoreValidationAlert').classList.add('hidden');
 
-      // Maximum 5 potential set inputs to determine first to win 3 games
+      // Render dynamic set inputs (3 sets for Group C, 5 sets for Groups A & B)
       const container = document.getElementById('modalSetInputsContainer');
       container.innerHTML = '';
 
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < maxSets; i++) {
         const existingSet = match.sets[i] || { p1: '', p2: '' };
         container.innerHTML += `
-          <div class="flex items-center gap-3 bg-slate-950 p-2 rounded-xl border border-slate-800">
-            <span class="text-xs font-semibold text-slate-400 w-12">Set ${i + 1}</span>
-            <input type="number" min="0" id="set_${i}_p1" value="${existingSet.p1 !== undefined ? existingSet.p1 : ''}" placeholder="0" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-center text-xs text-slate-100 focus:outline-none focus:border-emerald-500 font-bold">
-            <span class="text-slate-600 font-bold">-</span>
-            <input type="number" min="0" id="set_${i}_p2" value="${existingSet.p2 !== undefined ? existingSet.p2 : ''}" placeholder="0" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-center text-xs text-slate-100 focus:outline-none focus:border-emerald-500 font-bold">
+          <div class="flex items-center gap-3 bg-white p-2 rounded-lg border-2 border-zinc-900">
+            <span class="text-xs font-bold text-zinc-800 w-12">Set ${i + 1}</span>
+            <input type="number" min="0" id="set_${i}_p1" value="${existingSet.p1 !== undefined ? existingSet.p1 : ''}" placeholder="0" class="w-full bg-[#fffbeb] border-2 border-zinc-900 rounded px-3 py-1 text-center text-xs text-zinc-900 focus:outline-none focus:bg-amber-100 font-bold">
+            <span class="text-zinc-900 font-bold">-</span>
+            <input type="number" min="0" id="set_${i}_p2" value="${existingSet.p2 !== undefined ? existingSet.p2 : ''}" placeholder="0" class="w-full bg-[#fffbeb] border-2 border-zinc-900 rounded px-3 py-1 text-center text-xs text-zinc-900 focus:outline-none focus:bg-amber-100 font-bold">
           </div>
         `;
       }
@@ -950,13 +1016,17 @@ function doPost(e) {
       const match = tournamentState.matches.find(m => m.id === activeEditingMatchId);
       if (!match) return;
 
+      const isGroupC = match.group === 'C';
+      const maxSets = isGroupC ? 3 : 5;
+      const targetWins = isGroupC ? 2 : 3;
+
       const sets = [];
       let p1SetsWon = 0;
       let p2SetsWon = 0;
 
-      for (let i = 0; i < 5; i++) {
-        // Stop checking inputs if one player has already reached 3 wins
-        if (p1SetsWon === 3 || p2SetsWon === 3) {
+      for (let i = 0; i < maxSets; i++) {
+        // Stop checking inputs if one player has already reached target wins
+        if (p1SetsWon === targetWins || p2SetsWon === targetWins) {
           break;
         }
 
@@ -981,15 +1051,15 @@ function doPost(e) {
         }
       }
 
-      if (p1SetsWon < 3 && p2SetsWon < 3) {
-        showScoreAlert('Pertandingan belum selesai! Salah 1 pemain HARUS memenangkan 3 set.');
+      if (p1SetsWon < targetWins && p2SetsWon < targetWins) {
+        showScoreAlert(`Pertandingan belum selesai! Salah 1 pemain HARUS memenangkan ${targetWins} set.`);
         return;
       }
 
       // Valid match completed
       match.sets = sets;
       match.isCompleted = true;
-      match.winnerId = p1SetsWon === 3 ? match.player1Id : match.player2Id;
+      match.winnerId = p1SetsWon === targetWins ? match.player1Id : match.player2Id;
 
       saveState();
       closeScoreModal();
@@ -1028,8 +1098,8 @@ function doPost(e) {
     function buildGroupStandingsHTML(groupName, groupPlayers, groupMatches) {
       if (groupPlayers.length === 0) {
         return `
-          <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl p-5 text-center text-slate-500 text-xs">
-            <h3 class="font-bold text-slate-300 text-sm mb-2 text-left">Klasemen Grup ${groupName}</h3>
+          <div class="bg-[#fffbeb] rounded-xl retro-box overflow-hidden p-5 text-center text-zinc-600 font-bold text-xs">
+            <h3 class="font-bold text-zinc-900 text-sm mb-2 text-left uppercase">Klasemen Grup ${groupName}</h3>
             Belum ada pemain di Grup ${groupName}.
           </div>
         `;
@@ -1071,7 +1141,7 @@ function doPost(e) {
           p2Stat.pointsLost += s.p1;
 
           if (s.p1 > s.p2) p1SetCount++;
-          else p2SetCount++;
+          else if (s.p2 > s.p1) p2SetCount++;
         });
 
         p1Stat.setsWon += p1SetCount;
@@ -1079,29 +1149,48 @@ function doPost(e) {
         p2Stat.setsWon += p2SetCount;
         p2Stat.setsLost += p1SetCount;
 
-        /* ATURAN SKOR & POIN KHUSUS TERBARU:
+        /* ATURAN SKOR & POIN KHUSUS:
+           Grup A & B (Target 3 Menang / Best of 5):
            - Win 3-0 -> Menang: 3 poin, Kalah: 0 poin
-           - Win 3-1 -> Menang: 3 poin, Kalah: 0 poin
+           - Win 3-1 -> Menang: 2 poin, Kalah: 0 poin
            - Win 3-2 -> Menang: 2 poin, Kalah: 1 poin
+
+           Grup C (Target 2 Menang / Best of 3):
+           - Win 2-0 -> Menang: 3 poin, Kalah: 0 poin
+           - Win 2-1 -> Menang: 2 poin, Kalah: 1 poin
         */
-        const isP1Winner = p1SetCount === 3;
+        const isGroupC = groupName === 'C';
+        const targetWins = isGroupC ? 2 : 3;
+        const isP1Winner = p1SetCount === targetWins;
         const loserSetsWon = isP1Winner ? p2SetCount : p1SetCount;
 
         let winnerPointsGained = 0;
         let loserPointsGained = 0;
 
-        if (loserSetsWon === 0) {
-          // Win 3-0
-          winnerPointsGained = 3;
-          loserPointsGained = 0;
-        } else if (loserSetsWon === 1) {
-          // Win 3-1
-          winnerPointsGained = 3;
-          loserPointsGained = 0;
-        } else if (loserSetsWon === 2) {
-          // Win 3-2
-          winnerPointsGained = 2;
-          loserPointsGained = 1;
+        if (isGroupC) {
+          if (loserSetsWon === 0) {
+            // Win 2-0
+            winnerPointsGained = 3;
+            loserPointsGained = 0;
+          } else if (loserSetsWon === 1) {
+            // Win 2-1
+            winnerPointsGained = 2;
+            loserPointsGained = 1;
+          }
+        } else {
+          if (loserSetsWon === 0) {
+            // Win 3-0
+            winnerPointsGained = 3;
+            loserPointsGained = 0;
+          } else if (loserSetsWon === 1) {
+            // Win 3-1
+            winnerPointsGained = 2;
+            loserPointsGained = 0;
+          } else if (loserSetsWon === 2) {
+            // Win 3-2
+            winnerPointsGained = 2;
+            loserPointsGained = 1;
+          }
         }
 
         if (isP1Winner) {
@@ -1138,34 +1227,34 @@ function doPost(e) {
       });
 
       const groupBadgeColor = {
-        'A': 'bg-emerald-950 text-emerald-300 border-emerald-800',
-        'B': 'bg-orange-950 text-orange-300 border-orange-800',
-        'C': 'bg-blue-950 text-blue-300 border-blue-800'
+        'A': 'bg-orange-300 text-zinc-900 border-zinc-900',
+        'B': 'bg-teal-300 text-zinc-900 border-zinc-900',
+        'C': 'bg-amber-300 text-zinc-900 border-zinc-900'
       };
 
       const rowsHTML = stats.map((stat, rank) => {
         const setDiff = stat.setsWon - stat.setsLost;
 
-        let medalBadge = `<span class="text-slate-400 font-bold">${rank + 1}</span>`;
-        if (rank === 0) medalBadge = `<span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center font-bold text-xs mx-auto">1</span>`;
-        if (rank === 1) medalBadge = `<span class="w-6 h-6 rounded-full bg-slate-300/20 text-slate-300 border border-slate-300/40 flex items-center justify-center font-bold text-xs mx-auto">2</span>`;
-        if (rank === 2) medalBadge = `<span class="w-6 h-6 rounded-full bg-amber-700/20 text-amber-600 border border-amber-700/40 flex items-center justify-center font-bold text-xs mx-auto">3</span>`;
+        let medalBadge = `<span class="text-zinc-700 font-bold">${rank + 1}</span>`;
+        if (rank === 0) medalBadge = `<span class="w-6 h-6 rounded bg-amber-300 text-zinc-900 border-2 border-zinc-900 flex items-center justify-center font-retro text-[10px] mx-auto">1</span>`;
+        if (rank === 1) medalBadge = `<span class="w-6 h-6 rounded bg-zinc-200 text-zinc-900 border-2 border-zinc-900 flex items-center justify-center font-retro text-[10px] mx-auto">2</span>`;
+        if (rank === 2) medalBadge = `<span class="w-6 h-6 rounded bg-orange-300 text-zinc-900 border-2 border-zinc-900 flex items-center justify-center font-retro text-[10px] mx-auto">3</span>`;
 
         return `
-          <tr class="hover:bg-slate-900/50 transition">
+          <tr class="hover:bg-amber-50/80 transition">
             <td class="py-3 px-4 text-center">${medalBadge}</td>
             <td class="py-3 px-4">
-              <span class="block font-bold text-slate-200">${escapeHtml(stat.name)}</span>
-              <span class="block text-[10px] text-slate-500">${escapeHtml(stat.club)}</span>
+              <span class="block font-bold text-zinc-900">${escapeHtml(stat.name)}</span>
+              <span class="block text-[10px] text-zinc-600 font-medium">${escapeHtml(stat.club)}</span>
             </td>
-            <td class="py-3 px-4 text-center text-slate-300">${stat.played}</td>
-            <td class="py-3 px-4 text-center text-emerald-400 font-bold">${stat.won}</td>
-            <td class="py-3 px-4 text-center text-red-400">${stat.lost}</td>
-            <td class="py-3 px-4 text-center text-slate-300">${stat.setsWon}-${stat.setsLost}</td>
-            <td class="py-3 px-4 text-center font-mono text-xs ${setDiff > 0 ? 'text-emerald-400' : (setDiff < 0 ? 'text-red-400' : 'text-slate-400')}">${setDiff > 0 ? '+' + setDiff : setDiff}</td>
-            <td class="py-3 px-4 text-center text-slate-400 text-xs">${stat.pointsWon}-${stat.pointsLost}</td>
+            <td class="py-3 px-4 text-center text-zinc-800 font-bold">${stat.played}</td>
+            <td class="py-3 px-4 text-center text-teal-700 font-bold">${stat.won}</td>
+            <td class="py-3 px-4 text-center text-rose-600 font-bold">${stat.lost}</td>
+            <td class="py-3 px-4 text-center text-zinc-800 font-semibold">${stat.setsWon}-${stat.setsLost}</td>
+            <td class="py-3 px-4 text-center font-mono text-xs font-bold ${setDiff > 0 ? 'text-teal-700' : (setDiff < 0 ? 'text-rose-600' : 'text-zinc-600')}">${setDiff > 0 ? '+' + setDiff : setDiff}</td>
+            <td class="py-3 px-4 text-center text-zinc-600 text-xs font-medium">${stat.pointsWon}-${stat.pointsLost}</td>
             <td class="py-3 px-4 text-center">
-              <span class="inline-block px-2.5 py-1 rounded-lg bg-orange-950/80 text-orange-400 border border-orange-800/60 font-extrabold text-sm">
+              <span class="inline-block px-2.5 py-1 rounded bg-orange-400 text-zinc-900 border-2 border-zinc-900 font-retro text-xs">
                 ${stat.customPoints}
               </span>
             </td>
@@ -1174,33 +1263,33 @@ function doPost(e) {
       }).join('');
 
       return `
-        <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
-          <div class="p-4 border-b border-slate-800 flex items-center justify-between">
-            <h3 class="font-bold text-slate-100 flex items-center gap-2 text-sm sm:text-base">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${groupBadgeColor[groupName]}">
+        <div class="bg-[#fffbeb] rounded-xl retro-box overflow-hidden">
+          <div class="p-4 border-b-2 border-zinc-900 bg-[#f4ebd0] flex items-center justify-between">
+            <h3 class="font-bold text-zinc-900 flex items-center gap-2 text-sm sm:text-base uppercase">
+              <span class="px-2.5 py-1 rounded text-xs font-bold border ${groupBadgeColor[groupName]}">
                 Grup ${groupName}
               </span>
               Klasemen Grup ${groupName}
             </h3>
-            <span class="text-xs bg-slate-800 text-slate-400 px-2.5 py-1 rounded-lg">${groupPlayers.length} Pemain</span>
+            <span class="text-xs bg-white border-2 border-zinc-900 text-zinc-900 font-bold px-2.5 py-1 rounded">${groupPlayers.length} Pemain</span>
           </div>
 
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto bg-white">
             <table class="w-full text-left text-sm">
-              <thead class="bg-slate-950 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-800">
+              <thead class="bg-[#f4ebd0] text-zinc-900 text-xs uppercase tracking-wider border-b-2 border-zinc-900">
                 <tr>
-                  <th class="py-3.5 px-4 font-semibold text-center w-12">Pos</th>
-                  <th class="py-3.5 px-4 font-semibold">Nama Pemain</th>
-                  <th class="py-3.5 px-4 font-semibold text-center">Main</th>
-                  <th class="py-3.5 px-4 font-semibold text-center text-emerald-400">M</th>
-                  <th class="py-3.5 px-4 font-semibold text-center text-red-400">K</th>
-                  <th class="py-3.5 px-4 font-semibold text-center">Set (M-K)</th>
-                  <th class="py-3.5 px-4 font-semibold text-center">Selisih Set</th>
-                  <th class="py-3.5 px-4 font-semibold text-center">Poin Per Set</th>
-                  <th class="py-3.5 px-4 font-semibold text-center text-orange-400 font-bold">Total Poin</th>
+                  <th class="py-3 px-4 font-bold text-center w-12">Pos</th>
+                  <th class="py-3 px-4 font-bold">Nama Pemain</th>
+                  <th class="py-3 px-4 font-bold text-center">Main</th>
+                  <th class="py-3 px-4 font-bold text-center text-teal-800">M</th>
+                  <th class="py-3 px-4 font-bold text-center text-rose-700">K</th>
+                  <th class="py-3 px-4 font-bold text-center">Set (M-K)</th>
+                  <th class="py-3 px-4 font-bold text-center">Selisih Set</th>
+                  <th class="py-3 px-4 font-bold text-center">Poin Per Set</th>
+                  <th class="py-3 px-4 font-bold text-center text-orange-700 font-extrabold">Total Poin</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-800/60 font-medium">
+              <tbody class="divide-y-2 divide-zinc-200 font-medium">
                 ${rowsHTML}
               </tbody>
             </table>
@@ -1222,50 +1311,6 @@ function doPost(e) {
     /* ==========================================================================
        GOOGLE SHEETS & APPS SCRIPT INTEGRATION
        ========================================================================== */
-    function openSheetsModal() {
-      document.getElementById('sheetWebUrlInput').value = tournamentState.sheetUrl || '';
-      document.getElementById('sheetsModal').classList.remove('hidden');
-    }
-
-    function closeSheetsModal() {
-      document.getElementById('sheetsModal').classList.add('hidden');
-    }
-
-    function copyAppsScriptCode() {
-      const code = document.getElementById('scriptCodeBlock').innerText;
-      navigator.clipboard.writeText(code).then(() => {
-        showToast('Kode Apps Script disalin ke clipboard.');
-      }).catch(() => {
-        const textarea = document.createElement('textarea');
-        textarea.value = code;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        showToast('Kode disalin!');
-      });
-    }
-
-    function saveSheetConfig() {
-      const url = document.getElementById('sheetWebUrlInput').value.trim();
-      tournamentState.sheetUrl = url;
-      saveState();
-      updateSheetBadge();
-      closeSheetsModal();
-      showToast('Konfigurasi Google Sheets disimpan.');
-    }
-
-    function updateSheetBadge() {
-      const badge = document.getElementById('sheetStatusBadge');
-      if (!badge) return;
-
-      if (tournamentState.sheetUrl && !tournamentState.sheetUrl.includes("PASTE_URL_WEB_APP_ANDA_DISINI")) {
-        badge.className = 'w-2 h-2 rounded-full bg-emerald-400 inline-block shadow-sm shadow-emerald-400 animate-pulse';
-      } else {
-        badge.className = 'w-2 h-2 rounded-full bg-slate-500 inline-block';
-      }
-    }
-
     async function syncToGoogleSheetsIfConfigured() {
       if (!tournamentState.sheetUrl || tournamentState.sheetUrl.includes("PASTE_URL_WEB_APP_ANDA_DISINI")) return;
 
@@ -1277,49 +1322,10 @@ function doPost(e) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(tournamentState)
         });
-        updateSheetBadge();
       } catch (err) {
         console.warn('Google Sheets auto-sync notice:', err);
       } finally {
         setTimeout(() => { isSyncing = false; }, 1000);
-      }
-    }
-
-    async function testAndSyncSheet(direction = 'PULL') {
-      const url = document.getElementById('sheetWebUrlInput').value.trim();
-      const statusMsg = document.getElementById('sheetSyncStatusMsg');
-
-      if (!url || url.includes("PASTE_URL_WEB_APP_ANDA_DISINI")) {
-        statusMsg.innerText = 'Harap masukkan Web App URL Google Script!';
-        statusMsg.className = 'p-2.5 rounded-xl border border-red-800 bg-red-950/60 text-red-300 text-[11px] block';
-        return;
-      }
-
-      statusMsg.innerText = 'Menghubungkan ke Google Sheets...';
-      statusMsg.className = 'p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-[11px] block';
-
-      try {
-        if (direction === 'PULL') {
-          const res = await fetch(url);
-          const data = await res.json();
-          if (data && data.players) {
-            tournamentState = data;
-            tournamentState.sheetUrl = url;
-            saveState();
-            renderPlayers();
-            renderRoundFilterOptions();
-            renderMatches();
-            renderStandings();
-            statusMsg.innerText = 'Data berhasil ditarik dari Google Sheets!';
-            statusMsg.className = 'p-2.5 rounded-xl border border-emerald-800 bg-emerald-950/60 text-emerald-300 text-[11px] block';
-          } else {
-            statusMsg.innerText = 'Koneksi berhasil, namun Sheet masih kosong.';
-            statusMsg.className = 'p-2.5 rounded-xl border border-amber-800 bg-amber-950/60 text-amber-300 text-[11px] block';
-          }
-        }
-      } catch (e) {
-        statusMsg.innerText = 'Gagal terhubung. Pastikan Web App diset "Anyone" dan URL benar.';
-        statusMsg.className = 'p-2.5 rounded-xl border border-red-800 bg-red-950/60 text-red-300 text-[11px] block';
       }
     }
 
@@ -1330,10 +1336,12 @@ function doPost(e) {
           matchFormat: 5,
           players: [],
           matches: [],
+          playersLocked: false,
           sheetUrl: HARDCODED_SHEET_URL
         };
         saveState();
         renderPlayers();
+        updatePlayersLockUI();
         updatePlayerCountUI();
         renderRoundFilterOptions();
         renderMatches();
